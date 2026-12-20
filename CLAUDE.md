@@ -6,7 +6,7 @@ Follow [AGENTS.md](AGENTS.md): it holds the rules and build commands for this re
 
 Claude develops on this Mac; Yang tests by hand on a USB-connected iPhone.
 
-1. Work on a branch and open a PR into `develop` (never commit straight to `develop`, `main` or `master`).
+1. Work on a branch and open a PR into `develop` (never commit straight to `develop` or `main`).
    Branch, release and agent rules are in `AGENTS.md`.
 2. `xcodegen generate`, then the build check from AGENTS.md. Edit `project.yml`, never the generated `.xcodeproj`.
 3. Install on the phone (free personal team; signing expires after 7 days, then reinstall):
