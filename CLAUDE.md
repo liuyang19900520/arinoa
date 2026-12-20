@@ -21,7 +21,7 @@ Cloud sessions run in a Linux container with no Xcode, so they cannot run `xcode
 install on a device, or run `tools/ui-test.sh` / `tools/filter-preview/run.sh`.
 
 - Don't try to build or install. Edit code (and `project.yml`, never the generated `.xcodeproj`),
-  keep changes small and reviewable, push a branch and open a PR into `develop`. Don't merge it.
+  keep changes small and reviewable, push a branch and open a PR into `develop`, and merge it once CI is green (AGENTS.md → Merging).
 - The CI build on GitHub Actions is the only compile check. Check its result on the PR before calling the work done.
 - In the final message, list what was not verified and tell Yang how to test it on the Mac:
   `git fetch origin && git switch <branch>`, `xcodegen generate`, then build and install as above.

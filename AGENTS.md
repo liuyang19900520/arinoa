@@ -22,7 +22,10 @@ Building and device testing happen on the Mac (or in the CI build on GitHub Acti
   (agents may use `claude/…` / `codex/…`) branched from `develop`, and open a PR into `develop`. `release/X.Y.Z` and
   `hotfix/X.Y.Z` are described under Release flow. Never commit straight to `develop` or `main`.
 - **Keep each PR small and on one topic**, and describe what changed and how you checked it.
-- **Never merge a PR without Yang's explicit approval.** Don't delete branches, change secrets, or change the default branch.
+- **Merging (solo project):** once CI is green, merge your own PR yourself, without waiting (`gh pr merge --merge`):
+  `feature/*` / `bugfix/*` / `claude/*` / `codex/*` → `develop`. Don't merge when CI fails or hasn't run, when the PR
+  has open questions for Yang, or when Yang asked to see it first. Still ask Yang first: starting a release, submitting
+  for App Store review, deleting unmerged branches, changing secrets or the default branch, force-pushing.
 - **Update the project table before you finish.** Local or cloud: if the session made a commit, PR, merge, release, verification result, or hit a blocker or needs Yang, update this project's row in `030-技能/项目总表.md` on the `main` branch of `liuyang19900520/robotlife` (commit straight to `main` there, no PR). Set 「最后更新」 to `YYYY-MM-DD HH:MM JST · 云端/本地 · <tool>`; the other rules are in that file. If you can't write to robotlife, paste the full replacement row in your final message.
 - **Every push to `develop`, `release/**` or `hotfix/**` uploads a TestFlight build** (`.github/workflows/testflight.yml`; docs-only pushes are skipped).
   Uploading never submits for review. Don't run the TestFlight workflow by hand unless Yang asks.
@@ -60,7 +63,8 @@ See `PLAN.md` for the current to-do list.
   to bring the release changes back, and delete the release branch.
 - Urgent fix for live users: `hotfix/X.Y.Z` from `main` (bump the patch version) → TestFlight → submit for review →
   PR into `main`, tag, then PR `main` → `develop`.
-- Never merge, tag, submit for review, delete branches, or change secrets/default branch without Yang's explicit approval.
+- Merges and tags in this flow are done by the agent once CI is green (see Rules). Only these wait for Yang: deciding to
+  release, "推送 App Store" (submit for review, plus the `app-store` approval), and confirming the version is live.
 
 ## Grok bot: how to dispatch work
 
@@ -73,8 +77,8 @@ claude --remote "<task>"
 
 - **One task per session.** Split unrelated requests into separate sessions.
 - **Write the task so it stands alone.** Include: the goal, the files or screen involved, what "done" looks like,
-  and this line: *"Follow AGENTS.md: work on a new branch, push it, open a PR into develop, don't merge."*
-- **Don't ask a session to** merge, tag, push to `develop`/`main`, run `Submit for review` or TestFlight, or touch secrets.
+  and this line: *"Follow AGENTS.md: work on a new branch, push it, open a PR into develop, merge it when CI is green."*
+- **Don't ask a session to** push straight to `develop`/`main`, run `Submit for review` or TestFlight, or touch secrets.
   These need Yang's explicit go-ahead, given by Yang directly, not relayed from another message.
 - **Report back to Yang** with the PR link, a one-line summary, and what needs a device test.
 - If a task needs the real camera or a device, tell Yang it must be checked on the Mac
