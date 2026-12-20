@@ -1,4 +1,5 @@
-# Archive, sign, and upload Arinoa to TestFlight on every push to develop,
+# Archive, sign, and upload Arinoa to TestFlight on every push to develop, release/**
+# or hotfix/** (Git Flow),
 # or by hand (Actions tab → TestFlight → Run workflow). Uploading never
 # submits for review.
 #
@@ -11,7 +12,7 @@ name: TestFlight
 
 on:
   push:
-    branches: [develop]
+    branches: [develop, "release/**", "hotfix/**"]
     # Docs-only pushes don't change the app, so they shouldn't spend a build.
     paths-ignore:
       - "**.md"

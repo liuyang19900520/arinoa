@@ -36,6 +36,8 @@ concurrency:
 jobs:
   submit:
     runs-on: ubuntu-latest
+    # Release gate: GitHub waits for Yang to approve the run in the app-store environment.
+    environment: app-store
     timeout-minutes: 15
     steps:
       - name: Check confirmation

@@ -2,12 +2,10 @@ name: Build
 
 # One run per commit: push already covers same-repo PR branches (the PR
 # shows that run), so there is no separate pull_request trigger. Docs-only
-# commits don't change the app, so they don't use a macOS runner.
+# commits run too: develop requires this check, and a skipped run would
+# block docs-only PRs.
 on:
   push:
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
   workflow_dispatch:
 
 permissions:
