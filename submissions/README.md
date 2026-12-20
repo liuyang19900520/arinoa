@@ -30,4 +30,5 @@ One folder per version, named after the version number (`submissions/1.0.2/`). T
 
 | Version | Status |
 |---|---|
-| 1.0.2 | Not prepared yet. The version bump to 1.0.2 is in the unmerged `feature/v1.0.2` branch (PR #12). |
+| 1.0 (1.0.0) | First release. Full store listing (name, subtitle, description, keywords in zh-Hans / ja / en-US), review notes and privacy-policy drafts. Older layout: locale folders are named `en-US`, and `ci-draft/` is an unused screenshot workflow draft. |
+| 1.0.2 | Live on the App Store (tag `v1.0.2`). No folder was kept for it. |
